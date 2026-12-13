@@ -17,7 +17,7 @@ AI-assisted strategic analysis and enterprise risk assessment prototype focused 
 
 1. Open https://share.streamlit.io/ and sign in with GitHub.
 2. Select **Create app**.
-3. Repository: `Luq-Builds-5055/anthropic-risk-intelligence`
+3. Repository: `Luq-Builds-5055/Risk-Intelligence`
 4. Branch: `main`
 5. Main file path: `app.py`
 6. In **Advanced settings → Secrets**, add:
