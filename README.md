@@ -1,53 +1,87 @@
-# Anthropic Risk Intelligence
+# Strategic Risk Intelligence
 
-AI-assisted strategic analysis and enterprise risk assessment prototype focused on Anthropic.
+A general-purpose AI-assisted strategic analysis and enterprise risk assessment application. It supports assessments of different organisation types, including companies, public-sector bodies, non-profits, educational institutions, healthcare providers and financial institutions.
 
 ## Features
 
+- Enter an organisation name and profile (type, sector, operating geography, business model and strategic objectives).
 - Upload PDF, DOCX, TXT, Markdown, CSV and HTML files.
-- Retrieve text from publicly accessible web pages.
-- Internal analysis: SWOT, Value Chain and VRIO.
-- External analysis: PESTEL and Porter's Five Forces.
-- Generate a preliminary risk register using Google Gemini.
-- Visualise inherent and residual risks on a 5 × 5 likelihood/impact matrix.
-- Edit the risk register and export CSV, Excel and JSON.
-- Includes illustrative walkthrough data.
+- Retrieve text from publicly accessible web pages supplied by the user.
+- Generate internal analyses: SWOT, Value Chain and VRIO.
+- Generate external analyses: PESTEL and Porter's Five Forces.
+- Convert completed analyses into an organisation-specific preliminary risk register using Google Gemini.
+- Plot inherent and residual likelihood-versus-impact exposure on a 5 × 5 risk matrix.
+- Edit risk records and export CSV, Excel and JSON.
+- Load a clearly labelled fictional services-organisation demo to explore the interface.
 
-## Deploy to Streamlit Community Cloud
+## Repository and deployment
 
-1. Open https://share.streamlit.io/ and sign in with GitHub.
-2. Select **Create app**.
-3. Repository: `Luq-Builds-5055/Risk-Intelligence`
-4. Branch: `main`
-5. Main file path: `app.py`
-6. In **Advanced settings → Secrets**, add:
+- GitHub repository: `Luq-Builds-5055/Risk-Intelligence`
+- Branch: `main`
+- Streamlit entry point: `app.py`
 
-   ```toml
-   GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
-   ```
+The user has confirmed that the Streamlit Community Cloud deployment succeeded. Updates pushed to the connected branch should be picked up by the deployment according to its settings.
 
-7. Choose Python 3.12 if prompted and deploy.
+For a fresh deployment, select repository `Luq-Builds-5055/Risk-Intelligence`, branch `main`, and main file path `app.py`. Add `GEMINI_API_KEY` in Streamlit app Secrets:
 
-Never commit API keys or secrets to this repository. See `DEPLOYMENT_CHECKLIST.md` and `USER_GUIDE.md`.
+```toml
+GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+```
 
-## Local setup
+Never commit API keys, Streamlit secrets or confidential documents to GitHub.
 
-Use Python 3.12, install packages from `requirements.txt`, set `GEMINI_API_KEY` as an environment variable and run:
+## Run locally
+
+Use Python 3.12 for the configured runtime:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Set the `GEMINI_API_KEY` environment variable and run:
 
 ```bash
 streamlit run app.py
 ```
 
+## How to use it
+
+1. Enter the organisation's name in the sidebar.
+2. Expand **Organisation profile** and provide the type, sector, geography, business model and strategic objectives where known.
+3. Upload organisation-specific material and independent external sources.
+4. Generate SWOT, Value Chain or VRIO, followed by PESTEL or Porter's Five Forces.
+5. Generate the risk register, review inherent and residual exposure on the risk map, edit the register and export it.
+
+Use **Clear workspace** before starting an assessment of a different organisation. The application does not automatically verify that previously uploaded sources belong to the newly selected organisation.
+
 ## Risk scoring
 
-Likelihood and impact are each scored 1–5. Score = likelihood × impact. Illustrative bands: 1–4 Low, 5–9 Moderate, 10–16 High and 17–25 Critical. Calibrate the scales to the organisation's risk appetite.
+- Likelihood: 1 Rare, 2 Unlikely, 3 Possible, 4 Likely, 5 Almost certain.
+- Impact: 1 Insignificant, 2 Minor, 3 Moderate, 4 Major, 5 Severe.
+- Score = likelihood × impact.
+- 1–4 Low; 5–9 Moderate; 10–16 High; 17–25 Critical.
 
-## Important limitations
+These thresholds are illustrative and must be calibrated to each organisation's risk appetite and assessment methodology.
 
-The app analyses successfully extracted documents and URLs that the user supplies; it does not independently search the entire web. Scanned PDFs are not OCR processed. AI output may be inaccurate. Source references aid traceability but do not prove claims. Risk scores and controls require human validation. Session data is not persisted, and this prototype has no login, role-based access control or formal audit trail. Do not upload confidential or personal information.
+## Demo data
 
-This is academic decision-support software, not a substitute for risk-owner judgement, legal advice, audit or management approval.
+The built-in walkthrough uses **Northstar Services Group**, a fictional mid-sized B2B services provider created solely to demonstrate the interface. It is not evidence about a real organisation or a pre-assessed client. Clear the workspace before conducting a real assessment.
 
-## Application source layout
+## Limitations and responsible use
 
-`app.py` is the Streamlit startup loader. It reconstructs and executes the compressed Python implementation from `app_source.part01.b64` through `app_source.part05.b64` at startup. Keep all five parts alongside `app.py` when deploying; the offline test in `tests/smoke_test.py` checks their contents and demo-risk scoring.
+- The app analyses successfully extracted files and URLs supplied by the user; it does not independently search the whole web.
+- Website retrieval may fail when content is blocked, requires JavaScript or needs authentication.
+- Scanned PDFs are not OCR processed. Complex tables, diagrams and footnotes may extract inaccurately.
+- AI findings can be inaccurate or incomplete. Source IDs support traceability but do not verify claims.
+- The risk register is a preliminary decision-support output. Risk scoring, control effectiveness and treatment decisions require review by accountable stakeholders.
+- Session data is not persisted. The prototype has no authentication, role-based access control or formal audit trail. Do not upload confidential or personal data.
+- Google Gemini API use may incur charges and is subject to the selected model's availability, quota and terms.
+
+This is an academic decision-support prototype, not a substitute for professional risk-owner judgement, legal advice, audit or management approval.
+
+## Source bundle
+
+The Streamlit entry point loads the application from six compressed source parts stored beside `app.py`. Keep all six parts in the repository root when deploying. The offline smoke test reconstructs the source and checks core risk scoring and demo data.
