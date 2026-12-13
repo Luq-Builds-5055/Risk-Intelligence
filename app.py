@@ -7,8 +7,8 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 parts = sorted(BASE.glob("app_source.part*.b64"))
-if len(parts) != 5:
-    raise RuntimeError(f"Expected 5 application source parts; found {len(parts)}.")
+if len(parts) != 6:
+    raise RuntimeError(f"Expected 6 application source parts; found {len(parts)}.")
 
 encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
 try:
