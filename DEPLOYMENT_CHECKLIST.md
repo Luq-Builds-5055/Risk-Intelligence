@@ -1,59 +1,56 @@
-# Deployment Checklist
+# Deployment and Live Validation Checklist
 
-## Repository configuration
+## Repository
 
-The project is at the repository root:
-
-- Repository: `Luq-Builds-5055/anthropic-risk-intelligence`
+- Repository: `Luq-Builds-5055/Risk-Intelligence`
 - Branch: `main`
 - Streamlit entry point: `app.py`
 - Dependencies: `requirements.txt`
-- Python runtime: 3.12
-- Theme/server configuration: `.streamlit/config.toml`
+- Runtime: Python 3.12
 
-## Deploy the app
+The user has confirmed that the Streamlit deployment succeeded. After updates are pushed to the connected GitHub branch, confirm that Community Cloud has rebuilt the app and open the existing public URL.
 
-1. Open https://share.streamlit.io/ and sign in with GitHub.
-2. Select **Create app**.
-3. Repository: `Luq-Builds-5055/anthropic-risk-intelligence`
-4. Branch: `main`
-5. Main file path: `app.py`
-6. Under **Advanced settings → Secrets**, add:
+## Secrets
 
-   ```toml
-   GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
-   ```
+The Streamlit app must have `GEMINI_API_KEY` configured under **App settings → Secrets**:
 
-7. Choose Python 3.12 if prompted and deploy.
-8. Open the generated public Streamlit URL in a private/incognito browser.
+```toml
+GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+```
 
-Get the Gemini API key from https://aistudio.google.com/apikey. Do not commit the key or a `.streamlit/secrets.toml` file.
+Never commit the API key or a local `.streamlit/secrets.toml` file to GitHub.
 
-## Live acceptance tests
+## General-organisation acceptance tests
 
-- [ ] Public app URL opens in an incognito browser.
-- [ ] Gemini model connection succeeds.
-- [ ] PDF, DOCX, TXT, MD, CSV and HTML upload pathways work.
-- [ ] At least one public web link can be retrieved.
-- [ ] SWOT, Value Chain and VRIO can be generated.
-- [ ] PESTEL and Porter's Five Forces can be generated.
-- [ ] A risk register is generated from completed analyses.
-- [ ] Inherent and residual risk maps render.
-- [ ] Editing likelihood/impact updates the risk map.
-- [ ] CSV, Excel and JSON exports are usable.
-- [ ] User guide and limitations are available.
+- [ ] App title, navigation and landing page load.
+- [ ] Sidebar accepts an organisation name.
+- [ ] Organisation profile accepts organisation type, industry, geography, business model and strategy.
+- [ ] The app can be used for different organisation types, not only commercial businesses.
+- [ ] Clear workspace removes the previous organisation's evidence, analyses and risk register.
+- [ ] PDF, DOCX, TXT, Markdown, CSV and HTML upload pathways work.
+- [ ] Public web-link retrieval works.
+- [ ] SWOT, Value Chain and VRIO run with organisation profile context.
+- [ ] PESTEL and Porter's Five Forces run with organisation profile context.
+- [ ] The risk register is tailored to the selected organisation and supplied evidence.
+- [ ] Inherent and residual 5 × 5 risk maps render.
+- [ ] Editing the register updates the risk map.
+- [ ] CSV, Excel and JSON exports work.
+- [ ] The fictional Northstar walkthrough is clearly identified as demo data, not a real assessment.
 
-## Genuine screenshots for the assignment
+## Screenshots for the assignment
 
-The screenshot previews supplied with the original downloadable package are illustrative UI previews, not proof of a live Gemini session. After deploying, capture real browser screenshots showing:
+Capture genuine screenshots from the deployed application showing:
 
-1. Source Library populated with uploaded and web sources.
-2. Completed internal analysis with source references.
-3. Completed external analysis with source references.
-4. Generated 5 × 5 risk map with actual risk points.
-5. Editable risk register with ownership and treatment plans.
-6. Successful register or analysis export.
+1. Organisation profile configured for a selected entity.
+2. Source Library populated with organisation-specific and independent sources.
+3. Completed internal analysis with source references.
+4. Completed external analysis with source references.
+5. Generated risk map with actual risk markers.
+6. Editable register with ownership and treatment actions.
+7. Successful export.
+
+Do not represent static UI previews or fictional demo data as evidence of a live Gemini assessment.
 
 ## Responsible use
 
-Use public, non-confidential materials for the assignment demonstration. Validate sources, dates, AI-generated findings, risk scores and control effectiveness. Scanned PDFs are not OCR processed, and web retrieval is limited to pages that return accessible content. The app does not persist session data and does not provide authentication or a formal audit trail.
+Use public or approved materials. Validate sources, current laws, AI-generated findings, risk scoring, control effectiveness and risk ownership. The app does not persist session data and does not provide authentication, role-based access control or a formal audit trail.
