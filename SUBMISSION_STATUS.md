@@ -1,19 +1,21 @@
-# Submission Status
+# Submission Status — Strategic Risk Intelligence
 
 ## Prepared
-- Streamlit application source and startup loader.
-- Gemini API integration (an API key is supplied by the deployer).
+
+- General-purpose organisational risk assessment application.
+- User-configurable organisation name and profile (type, sector, geography, business model and strategic objectives).
 - Document upload and public URL ingestion.
 - SWOT, Value Chain, VRIO, PESTEL and Porter's Five Forces.
-- 5 × 5 inherent/residual risk matrix and editable risk register.
-- CSV, Excel and JSON export pathways.
+- AI-assisted preliminary risk register.
+- 5 × 5 inherent/residual risk map.
+- Editable register and CSV, Excel and JSON exports.
+- Generic fictional walkthrough data for a B2B services organisation.
 - README, user guide, deployment checklist and offline smoke test.
-- Sample walkthrough data.
 
-## Still required for live demonstration
-- Add a valid Gemini API key to Streamlit Community Cloud Secrets.
-- Deploy the public app.
-- Run the live acceptance tests.
-- Capture genuine screenshots from the deployed app.
+## Live deployment
 
-The included static screenshot previews are illustrative and must not be represented as live execution evidence. The hosted app and an actual Gemini request have not yet been verified in this environment.
+The user has confirmed that the Streamlit Community Cloud deployment was successful. The updated generic-organisation version has now been pushed to the connected GitHub repository. Confirm the hosted app has rebuilt and test with at least one actual organisation profile and approved source set.
+
+## Important distinction
+
+The built-in Northstar Services Group example is fictional walkthrough data. It is not evidence about a real organisation and must not be submitted as a completed real-world assessment. Gemini output and risk scores require human review.
