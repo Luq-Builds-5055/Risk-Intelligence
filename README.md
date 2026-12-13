@@ -47,3 +47,7 @@ Likelihood and impact are each scored 1–5. Score = likelihood × impact. Illus
 The app analyses successfully extracted documents and URLs that the user supplies; it does not independently search the entire web. Scanned PDFs are not OCR processed. AI output may be inaccurate. Source references aid traceability but do not prove claims. Risk scores and controls require human validation. Session data is not persisted, and this prototype has no login, role-based access control or formal audit trail. Do not upload confidential or personal information.
 
 This is academic decision-support software, not a substitute for risk-owner judgement, legal advice, audit or management approval.
+
+## Application source layout
+
+`app.py` is the Streamlit startup loader. It reconstructs and executes the compressed Python implementation from `app_source.part01.b64` through `app_source.part05.b64` at startup. Keep all five parts alongside `app.py` when deploying; the offline test in `tests/smoke_test.py` checks their contents and demo-risk scoring.
